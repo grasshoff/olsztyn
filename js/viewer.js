@@ -52,7 +52,7 @@ vec3 shade(vec3 albedo, vec3 n) {
   float d = max(dot(n, uL), 0.0);
   if (uMode == 0) return albedo;
   if (uMode == 1) return toSrgb(toLin(albedo) * (uAmb + (1.0 - uAmb) * d * uGain));
-  if (uMode == 2) return vec3(toSrgb(vec3(uAmb + (1.0 - uAmb) * d * uGain)).r);
+  if (uMode == 2) return vec3(toSrgb(vec3((uAmb + (1.0 - uAmb) * d / max(uL.z, 0.15)) * 0.21 * uGain)).r);   // the flat wall is a middle grey under any light
   if (uMode == 3) {
     vec3 h = normalize(uL + vec3(0.0, 0.0, 1.0));
     float sp = pow(max(dot(n, h), 0.0), uShine) * uSpec;
