@@ -57,8 +57,8 @@ const S = {
   params: null,
   labels: 'lon2017',
   relief: false,
-  preset: 'meridian',
-  layers: { grid: true, targets: true, origin: true, fields: false, measured: true, traces: true, rejected: false, p2017reg: false, points2017: false, p2017day: false, p2017hour: false, modelDay: true, meridian: true, modelHour: false, residuals: false, mialdun: false, mine: true, stations: true },
+  preset: 'campaigns',
+  layers: { grid: true, targets: true, origin: true, fields: false, measured: true, traces: true, rejected: false, p2017reg: false, points2017: false, p2017day: false, p2017hour: false, modelDay: true, meridian: false, modelHour: false, residuals: false, mialdun: false, mine: true, stations: true },
   residualScale: 5,
   model: null,
   residuals: null,
@@ -109,42 +109,66 @@ function between(tab, x, of) {
   const u = of(a), v = of(b);
   return Array.isArray(u) ? u.map((q, j) => q * (1 - t) + v[j] * t) : u * (1 - t) + v * t;
 }
+/** The noon line of the two campaigns: the red lines alone set it, no hole in the wall. */
+const bestNoon = () => D.campaigns.meridian_X;
 /** The best mirror whose meridian runs through X = x. */
 const mirrorAt = (x) => between(D.meridian.profile, x, (q) => q[2]);
 function setMeridian(x) {
+  setLayer('meridian', true);
   S.preset = 'meridian'; S.labels = 'fitA';
   S.params = { ...M.cloneParams(presetOf('meridian').params), mirror: mirrorAt(x) };
-  S.edited = Math.abs(x) > 1e-6;
+  S.edited = Math.abs(x - bestNoon()) > 1e-6;
   syncModelPanel(); modelChanged();
 }
 function syncMeridian() {
   const inp = $('#merX');
   if (!inp || !S.params) return;
-  const x = meridianX(), m = D.meridian, cm = Math.round(x * 100);
+  const x = meridianX(), m = D.meridian, off = x - bestNoon(), cm = Math.round(off * 100);
   inp.value = x;
-  $('#merVal').textContent = Math.abs(x) < 0.005 ? 'through the deep hole' : `${Math.abs(cm)} cm ${x < 0 ? 'left' : 'right'} of the hole`;
+  $('#merVal').textContent = Math.abs(off) < 0.005 ? 'the best place' : `${Math.abs(cm)} cm ${off < 0 ? 'left' : 'right'} of it`;
   const known = S.labels === 'fitA' && Math.abs(x) <= 2 && mirrorAt(x).every((v, i) => Math.abs(v - S.params.mirror[i]) < 0.002);
   $('#merFit').textContent = known
     ? `Red lines miss their days by ${between(m.profile, x, (q) => q[1]).toFixed(2)} mm (best possible ${m.best.rms_mm.toFixed(2)}). With a line exactly every third day: ${between(m.rhythm.profile, x, (q) => q[1]).toFixed(1)} mm (best ${m.rhythm.best.rms_mm.toFixed(1)}).`
+    : onCampaigns() ? 'This is the noon line of the two campaigns. Move the slider to try another place.'
     : 'The mirror was set by hand or by another fit; move the slider to return to the best mirror for a meridian.';
 }
+// ------------------------------------------------------------------ the two campaigns: every line on its day
+const CAMPAIGN_NOTE = { A: 'h1–h4, h9–h11', B: 'h5–h8, h12–h14' };
+/** The computed paths belong to one mirror; for any other mirror the lines go back to a declination of their own. */
+const onCampaigns = () => S.preset === 'campaigns' && !S.edited;
+function setLayer(k, on) {
+  S.layers[k] = on;
+  const cb = document.querySelector(`[data-layer="${k}"]`);
+  if (cb) cb.checked = on;
+}
+function buildCampaignPanel() {
+  const c = D.campaigns, mm = (v) => `${v.toFixed(1)} mm`;
+  const row = (k) => h('p', { class: 'small' }, h('b', { style: `color:${COLORS['campaign' + k]}` }, `Campaign ${k}: `), `${CAMPAIGN_NOTE[k]}, on days ${c.lines.filter((l) => l.campaign === k).map((l) => l.day).join(', ')}.`);
+  return section('secCampaigns', 'Two campaigns', true,
+    h('p', { class: 'small' }, 'One mirror, two series of days. In each series a line was set every third day, with one pause. The two series stand half a day apart.'),
+    row('A'), row('B'),
+    h('p', { class: 'stat' }, `Two campaigns miss the lines by ${mm(c.rms_mm)}. One campaign on whole days: ${mm(c.one_campaign.whole_days_mm)}. A free day for every line: ${mm(c.free_mm)}.`),
+    h('button', { class: 'btn', onclick: () => { setLayer('meridian', false); applyPreset('campaigns'); } }, 'Show the two campaigns'));
+}
 function buildMeridianPanel() {
-  const m = D.meridian, cm = (v) => `${Math.abs(v).toFixed(1)} m ${v < 0 ? 'left' : 'right'}`;
+  const m = D.meridian, cm = (v) => { const q = v - bestNoon(); return Math.abs(q) < 0.05 ? 'the best place' : `${Math.abs(q).toFixed(1)} m ${q < 0 ? 'left' : 'right'} of it`; };
   const inp = h('input', { type: 'range', id: 'merX', min: -2, max: 2, step: 0.01, value: 0 });
   inp.addEventListener('input', () => setMeridian(Number(inp.value)));
-  return section('secMeridian', 'Meridian', true,
-    h('p', { class: 'small' }, 'The white line: where the mirror throws the Sun at noon. Move it, and the mirror takes the best place for it.'),
+  return section('secMeridian', 'Try another meridian', false,
+    h('p', { class: 'small' }, 'The white line: where the mirror throws the Sun at noon. Move it, and the mirror takes the best place for it. Distances are from the noon line of the two campaigns, which the red lines alone set; no hole in the wall is used.'),
     h('label', { class: 'row' }, h('span', { class: 'lab' }, 'at noon'), inp, h('span', { class: 'val', id: 'merVal', style: 'width:auto;white-space:nowrap' }, '')),
     h('p', { class: 'stat', id: 'merFit' }),
-    h('button', { class: 'btn', onclick: () => setMeridian(0) }, 'Through the deep hole'),
-    h('p', { class: 'small' }, `The directions of the ${m.lines} red lines allow it from ${cm(m.range95[0])} to ${cm(m.range95[1])} of the hole (95 %). If each campaign set its lines exactly every third day, only from ${cm(m.rhythm.range95[0])} to ${cm(m.rhythm.range95[1])}.`));
+    h('button', { class: 'btn', onclick: () => { applyPreset('campaigns'); setLayer('meridian', true); modelChanged(); } }, 'Noon line of the two campaigns'),
+    h('p', { class: 'small' }, `The directions of the ${m.lines} red lines allow it from ${cm(m.range95[0])} to ${cm(m.range95[1])} (95 %). If each campaign set its lines exactly every third day, only from ${cm(m.rhythm.range95[0])} to ${cm(m.rhythm.range95[1])}.`));
 }
 
 function computeModel() {
   const p = S.params, s = surf();
   const obl = p.obl_deg * M.D2R;
   const day = [];
-  if (S.labels === 'fitA') {
+  if (onCampaigns()) {
+    for (const l of D.campaigns.lines) day.push({ label: `${l.line} · ${l.campaign} day ${l.day}`, lon: null, pts: l.path, equinox: false, small: true, color: COLORS['campaign' + l.campaign] });
+  } else if (S.labels === 'fitA') {
     // every painted day line its own declination (fit A): the model line is drawn along its piece and 15 cm beyond
     const dec = pieceDecs();
     for (const l of D.measured.lines.filter((x) => x.cls === 'painted' && x.kind === 'day' && dec[x.id])) {
@@ -390,7 +414,7 @@ function section(id, title, open, ...body) {
   const d = h('details', { id, class: 'sec' }, h('summary', {}, title), h('div', { class: 'body' }, ...body));
   d.open = open;
   d.addEventListener('toggle', () => {
-    if (d.open && id !== 'secMeridian') document.querySelectorAll('details.sec').forEach((o) => { if (o !== d && o.id !== 'secMeridian') o.open = false; });   // the meridian stays beside the light
+    if (d.open && id !== 'secCampaigns') document.querySelectorAll('details.sec').forEach((o) => { if (o !== d && o.id !== 'secCampaigns') o.open = false; });   // the campaigns stay beside the light
   });
   return d;
 }
@@ -527,7 +551,7 @@ function buildLightPanel() {
 function buildLayersPanel() {
   return section('secLayers', 'Layers', false,
     ...LAYERS.map(([k, label]) => {
-      const cb = h('input', { type: 'checkbox' });
+      const cb = h('input', { type: 'checkbox', 'data-layer': k });
       cb.checked = !!S.layers[k];
       cb.addEventListener('change', () => {
         S.layers[k] = cb.checked;
@@ -850,16 +874,16 @@ function stationButtons() {
 
 // ------------------------------------------------------------------ start
 async function main() {
-  const [panel, lines, mialdun, fits, reliefMeta, about, measured, detected, fitsDet, meridian] = await Promise.all([
+  const [panel, lines, mialdun, fits, reliefMeta, about, measured, detected, fitsDet, meridian, campaigns] = await Promise.all([
     getJSON('data/panel.json'), getJSON('data/lines_2017_checked.json'), getJSON('data/mialdun.json'),
     getJSON('data/fits.json'), getJSON('data/relief_4mm.json'), fetch('about.html').then((r) => (r.ok ? r.text() : '')),
-    getJSON('data/measured.json'), getJSON('data/lines_detected.json'), getJSON('data/fits_detected.json'), getJSON('data/meridian.json'),
+    getJSON('data/measured.json'), getJSON('data/lines_detected.json'), getJSON('data/fits_detected.json'), getJSON('data/meridian.json'), getJSON('data/campaigns.json'),
   ]);
   // the 2017 points moved by the re-registration (similarity) onto the paint, in the format of the line file
   const reg = {};
   for (const q of measured.points_2017) (reg[q.line] ||= []).push(q.reg);
   const lines2017reg = { ...lines, lines: lines.lines.map((l) => ({ ...l, points: reg[l.id] || [] })) };
-  D = { panel, lines, mialdun, fits, measured, detected, fitsDet, lines2017reg, meridian };
+  D = { panel, lines, mialdun, fits, measured, detected, fitsDet, lines2017reg, meridian, campaigns };
   const reliefBuf = await (await fetch('data/relief_4mm.bin')).arrayBuffer();
   const relief = M.reliefFromInt16(reliefBuf, reliefMeta.grid);
   surfPlane = M.makeSurface(panel.plane);
@@ -867,8 +891,10 @@ async function main() {
   const start = { ...M.defaultParams(), wall_azimuth_deg: panel.frame.azimuth_x_deg, mirror: [...panel.mirror_mialdun_p], dh_deg: 7.4 };
   const A = measured.fitA;
   presets = [
-    { name: 'meridian', title: 'Meridian through the deep hole', note: 'The best mirror whose noon image falls on the plumb line through the deep hole; each day line has its own declination. Fitted to the red lines as measured in the original photographs (22 December 2026).', labels: 'fitA',
-      params: { ...M.defaultParams(), lat_deg: 53 + 46 / 60 + 36 / 3600, obl_deg: 23.495, wall_azimuth_deg: panel.frame.azimuth_x_deg, mirror: meridian.profile.find((q) => Math.abs(q[0]) < 1e-6)[2], tilt: [0, 0], dh_deg: 0 } },
+    { name: 'campaigns', title: 'Two campaigns, every third day', note: 'One mirror and one starting moment for each campaign, fitted to the 14 red lines as measured in the original photographs (22 December 2026). The path of each line is that of the Sun on its day, with refraction.', labels: 'fitA',
+      params: { ...M.defaultParams(), lat_deg: 53 + 46 / 60 + 36 / 3600, obl_deg: 23.495, wall_azimuth_deg: panel.frame.azimuth_x_deg, mirror: [...campaigns.mirror], tilt: [0, 0], dh_deg: 0 } },
+    { name: 'meridian', title: 'Free days, noon line held in place', note: 'The best mirror for the chosen place of the noon line, at first that of the two campaigns; each day line has its own declination. Fitted to the red lines as measured in the original photographs (22 December 2026).', labels: 'fitA',
+      params: { ...M.defaultParams(), lat_deg: 53 + 46 / 60 + 36 / 3600, obl_deg: 23.495, wall_azimuth_deg: panel.frame.azimuth_x_deg, mirror: between(meridian.profile, campaigns.meridian_X, (q) => q[2]), tilt: [0, 0], dh_deg: 0 } },
     { name: 'fitA', title: `Measured lines, fit A: one mirror, each day line its own δ (${A.rms_mm.toFixed(1)} mm)`, note: `Fitted to the ${A.n} points of the 23 painted day lines measured on the plaster: ${A.note}. Mirror (${A.mirror.map((v) => v.toFixed(3)).join(', ')}) m ± (${A.mirror_se.map((v) => v.toFixed(2)).join(', ')}). The hour lines drawn are the equal hours of this mirror from the meridian (ΔH = 0); the black lines on the wall do not follow them.`, labels: 'fitA', rms_mm: A.rms_mm, day_rms_mm: A.rms_mm, hour_rms_mm: null,
       params: { ...M.defaultParams(), lat_deg: 53 + 46 / 60 + 36 / 3600, obl_deg: 23.495, wall_azimuth_deg: panel.frame.azimuth_x_deg, mirror: [...A.mirror], tilt: [0, 0], dh_deg: 0 } },
     ...fitsDet.presets.map((p) => ({ ...p, title: `measured lines, fit: ${p.name.slice(2)} (${fmt(p.rms_mm)} mm)` })),
@@ -884,19 +910,19 @@ async function main() {
   loadMine();
   const H = loadHash();
   const panelEl = $('#panel');
-  panelEl.append(buildLightPanel(), buildMeridianPanel(), buildLayersPanel(), buildModelPanel(), buildFitPanel(), buildMeasurePanel(), buildAboutPanel());
+  panelEl.append(buildCampaignPanel(), buildLightPanel(), buildMeridianPanel(), buildLayersPanel(), buildModelPanel(), buildFitPanel(), buildMeasurePanel(), buildAboutPanel());
   $('#about').innerHTML = about;
   updateMineList();
   if (H.custom) {
     S.params = { ...M.defaultParams(), ...H.custom.p };
     S.labels = H.custom.lab || 'lon2017';
     S.relief = !!H.custom.rel;
-    S.preset = H.preset || 'meridian';
+    S.preset = H.preset || 'campaigns';
     S.edited = true;
     syncModelPanel();
     computeModel();
   } else {
-    applyPreset(H.preset || 'meridian');
+    applyPreset(H.preset || 'campaigns');
     computeModel();
   }
   if (H.light) viewer.setShading({ L: [H.light[0], H.light[1], Math.sqrt(Math.max(0, 1 - H.light[0] ** 2 - H.light[1] ** 2))] });

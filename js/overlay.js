@@ -7,6 +7,8 @@ export const COLORS = {
   equinox: '#ffd84a',
   hour: '#79c7ff',
   meridian: '#ffffff',
+  campaignA: '#f2c14e',
+  campaignB: '#6fd3ff',
   p2017day: '#ff5bd3',
   p2017hour: '#b8ff5c',
   measuredDay: '#ff4f6d',
@@ -233,9 +235,9 @@ export function drawOverlay(ctx, v, D, S) {
     if (L.modelDay) {
       for (const dl of S.model.day) {
         polyline(ctx, v, dl.pts);
-        haloStroke(ctx, dl.equinox ? COLORS.equinox : COLORS.day, dl.equinox ? 2.2 : 1.4);
+        haloStroke(ctx, dl.color || (dl.equinox ? COLORS.equinox : COLORS.day), dl.equinox ? 2.2 : 1.4);
         const lp = labelPoint(v, dl.pts, w, h, false, S.extent);
-        if (lp && (!dl.small || v.view.s < 0.003)) haloText(ctx, dl.label, lp[0] + 4, lp[1] - 8, dl.equinox ? COLORS.equinox : COLORS.day);
+        if (lp && (!dl.small || v.view.s < 0.003)) haloText(ctx, dl.label, lp[0] + 4, lp[1] - 8, dl.color || (dl.equinox ? COLORS.equinox : COLORS.day));
       }
     }
     if (L.meridian && S.model.meridian) {
