@@ -1,0 +1,25 @@
+{
+  "source": "J. Miałdun, Numeryczny model tablicy Mikołaja Kopernika na olsztyńskim zamku, in: E. Jelińska (ed.), Tablica astronomiczna Mikołaja Kopernika na zamku w Olsztynie, Muzeum Warmii i Mazur, Olsztyn 2013, Tab. 1 (read from Dropbox/Archiv/CopernicusOlsztynCastle/Mialdun_Artikel_red.docx, 17 Dec 2026)",
+  "method": "reflectorless total station Leica TCR 405; mutual position error of the photo points not above ±3 mm (Miałdun); H in the Kronstadt height system",
+  "datum": "B, L ellipsoidal on GRS 80 [deg]; phi is Miałdun's 'spherical' latitude, kept as printed; H [m]",
+  "layout": "Rys. 1: upper row 10 12 14 16, lower row 11 13 15 17 (left to right as seen facing the panel)",
+  "points": {
+    "10": {"phi": 53.5943828619851, "B": 53.777896309247,  "L": 20.4742562373407, "H": 121.183},
+    "11": {"phi": 53.5943829606851, "B": 53.7778964077491, "L": 20.4742561602583, "H": 120.100},
+    "12": {"phi": 53.594369609364,  "B": 53.7778830832037, "L": 20.474291203218,  "H": 120.971},
+    "13": {"phi": 53.5943729667841, "B": 53.7778864338906, "L": 20.4742828025295, "H": 119.431},
+    "14": {"phi": 53.5943591694355, "B": 53.7778726642121, "L": 20.4743187915909, "H": 121.172},
+    "15": {"phi": 53.5943597853131, "B": 53.7778732788546, "L": 20.4743175702895, "H": 119.784},
+    "16": {"phi": 53.5943500762966, "B": 53.7778635893092, "L": 20.4743434808064, "H": 120.883},
+    "17": {"phi": 53.5943504327526, "B": 53.7778639450504, "L": 20.4743426419972, "H": 119.791}
+  },
+  "also_printed": {
+    "wall_azimuth_deg": {"from_PUWG2000": 122.829, "from_spherical": 122.341},
+    "panel_frame": "origin in the centre of the deep hole of the panel; X horizontal, Z vertical, both in the plane of the panel",
+    "equinox_line_inclination_deg": {"measured": 20.221, "computed": 20.299},
+    "mirror_spherical": {"phi": 53.5943283681235, "lambda": 20.4742887680418, "H": 118.053},
+    "mirror_distance_m": 3.9,
+    "day_lines_Z_aX_b": [[-40,-0.218,-0.911],[-35,-0.230,-0.767],[-30,-0.240,-0.594],[-25,-0.260,-0.465],[-20,-0.273,-0.339],[-15,-0.294,-0.187],[-10,-0.325,-0.037],[-5,-0.352,0.134],[0,-0.368,0.350],[5,-0.378,0.532],[10,-0.387,0.724],[15,-0.382,0.942],[20,-0.385,1.131],[25,-0.376,1.314]],
+    "day_lines_note": "Tab. 2: line label = days before (-) / after (+) the vernal equinox; a = slope, b = intercept in the local panel frame [m]"
+  }
+}

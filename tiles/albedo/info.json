@@ -1,0 +1,77 @@
+{
+  "kind": "albedo",
+  "tile": 512,
+  "format": "jpg",
+  "width": 38500,
+  "height": 10000,
+  "x0": -5.5,
+  "z1": 1.45,
+  "pixel_m": 0.0002,
+  "levels": [
+    {
+      "level": 0,
+      "width": 301,
+      "height": 79,
+      "cols": 1,
+      "rows": 1,
+      "pixel_m": 0.0256
+    },
+    {
+      "level": 1,
+      "width": 602,
+      "height": 157,
+      "cols": 2,
+      "rows": 1,
+      "pixel_m": 0.0128
+    },
+    {
+      "level": 2,
+      "width": 1204,
+      "height": 313,
+      "cols": 3,
+      "rows": 1,
+      "pixel_m": 0.0064
+    },
+    {
+      "level": 3,
+      "width": 2407,
+      "height": 625,
+      "cols": 5,
+      "rows": 2,
+      "pixel_m": 0.0032
+    },
+    {
+      "level": 4,
+      "width": 4813,
+      "height": 1250,
+      "cols": 10,
+      "rows": 3,
+      "pixel_m": 0.0016
+    },
+    {
+      "level": 5,
+      "width": 9625,
+      "height": 2500,
+      "cols": 19,
+      "rows": 5,
+      "pixel_m": 0.0008
+    },
+    {
+      "level": 6,
+      "width": 19250,
+      "height": 5000,
+      "cols": 38,
+      "rows": 10,
+      "pixel_m": 0.0004
+    },
+    {
+      "level": 7,
+      "width": 38500,
+      "height": 10000,
+      "cols": 76,
+      "rows": 20,
+      "pixel_m": 0.0002
+    }
+  ],
+  "note": "controlled chart: Wand2Ortho and OrthoView, joint spline adjustment on Mialdun's targets; 0.2 mm/px"
+}

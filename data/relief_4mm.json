@@ -1,0 +1,11 @@
+{
+ "grid": {
+  "x0": -5.5,
+  "z1": 1.45,
+  "pixel_m": 0.004,
+  "width": 1925,
+  "height": 500
+ },
+ "encoding": "Int16 little-endian, 0.01 mm into the wall (+Y) relative to the plane of the targets; -32768 unknown",
+ "source": "mesh Cop2rechts registered to P (control/mesh_cop2rechts_to_p.json), .build/relief"
+}

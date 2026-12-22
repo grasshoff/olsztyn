@@ -1,0 +1,61 @@
+{
+  "kind": "normals",
+  "tile": 512,
+  "format": "jpg",
+  "width": 9625,
+  "height": 2500,
+  "x0": -5.5,
+  "z1": 1.45,
+  "pixel_m": 0.0008,
+  "levels": [
+    {
+      "level": 0,
+      "width": 301,
+      "height": 79,
+      "cols": 1,
+      "rows": 1,
+      "pixel_m": 0.0256
+    },
+    {
+      "level": 1,
+      "width": 602,
+      "height": 157,
+      "cols": 2,
+      "rows": 1,
+      "pixel_m": 0.0128
+    },
+    {
+      "level": 2,
+      "width": 1204,
+      "height": 313,
+      "cols": 3,
+      "rows": 1,
+      "pixel_m": 0.0064
+    },
+    {
+      "level": 3,
+      "width": 2407,
+      "height": 625,
+      "cols": 5,
+      "rows": 2,
+      "pixel_m": 0.0032
+    },
+    {
+      "level": 4,
+      "width": 4813,
+      "height": 1250,
+      "cols": 10,
+      "rows": 3,
+      "pixel_m": 0.0016
+    },
+    {
+      "level": 5,
+      "width": 9625,
+      "height": 2500,
+      "cols": 19,
+      "rows": 5,
+      "pixel_m": 0.0008
+    }
+  ],
+  "note": "outward normals of the wall from the Cop2rechts mesh registered to P by five targets (3.9 mm rms); chart frame x=X, y=Z, z=-Y; 0.8 mm/px"
+}

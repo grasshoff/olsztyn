@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olsztyn heliograph · the wall and its geometry</title>
+<meta name="description" content="The painted panel of Olsztyn castle, 0.1 to 0.2 mm per pixel: relight the wall from any direction, see its fine relief, move the mirror and its meridian. Gerd Graßhoff.">
+<link rel="stylesheet" href="css/tool.css">
+<link rel="canonical" href="https://famulus.lettre.ai/olsztyn/">
+<!-- famulus:publisher:start -->
+<meta name="referrer" content="no-referrer-when-downgrade">
+<meta name="publisher" content="OpenScienceTechnology GmbH">
+<meta name="DC.publisher" content="OpenScienceTechnology GmbH">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://famulus.lettre.ai/olsztyn/", "publisher": {"@type": "Organization", "name": "OpenScienceTechnology GmbH", "address": {"@type": "PostalAddress", "streetAddress": "Im Wiesengrund 15A", "addressLocality": "47198 Duisburg", "addressCountry": "Deutschland"}}}</script>
+<!-- famulus:publisher:end -->
+</head>
+<body>
+<header>
+  <div class="title">Olsztyn heliograph <span>· the wall, its lines and the geometry of the mirror</span></div>
+  <div class="actions">
+    <span class="by">Gerd Graßhoff · <a href="https://famulus.lettre.ai/impressum/">Impressum</a> · <a href="https://famulus.lettre.ai/datenschutz/">Privacy</a></span>
+    <button id="copyLink" class="btn ghost">Link to this view</button>
+  </div>
+</header>
+<main>
+  <aside id="panel"></aside>
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <canvas id="ov"></canvas>
+    <div id="zoomBox">
+      <button id="zoomIn" class="zbtn" title="Zoom in">+</button>
+      <button id="zoomOut" class="zbtn" title="Zoom out">−</button>
+      <button id="zoomAll" class="zbtn wide" title="Show the whole wall">whole wall</button>
+    </div>
+    <div id="readout">Move the pointer over the wall: the readout gives the point in the panel frame and the declination, solar longitude, date and hour of the light that the mirror throws there.</div>
+    <svg id="plan" width="250" height="170" viewBox="0 0 250 170"></svg>
+    <div id="zoomInfo"></div>
+  </div>
+</main>
+<script type="module" src="js/app.js"></script>
+<!-- famulus:publisher:start -->
+<script>(function(){try{var C="https://lettre.ngrok.dev/famulus-counter/api/hit",L=C.replace(/hit$/,'leave'),q=new URLSearchParams(location.search),v=Math.random().toString(36).slice(2,12),u=location.pathname;function S(a,b){navigator.sendBeacon?navigator.sendBeacon(a,b):fetch(a,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}S(C,JSON.stringify({u:u,r:document.referrer,m:"",v:v,c:q.get('c')||q.get('utm_campaign')||''}));var a=0,t=document.visibilityState=='visible'?Date.now():0,s=0,x='',g='',k='';function sc(){var h=document.documentElement;s=Math.max(s,Math.min(100,Math.round((scrollY+innerHeight)/Math.max(h.scrollHeight,1)*100)))}addEventListener('scroll',sc,{passive:true});addEventListener('load',sc);sc();document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href]');if(l&&/^https?:$/.test(l.protocol)){var i=l.host==location.host;x=i?'in':'out';g=i?l.pathname+l.hash:l.host;k=(l.getAttribute('aria-label')||l.textContent||'').replace(/\s+/g,' ').trim().slice(0,80);B()}},true);function B(){S(L,JSON.stringify({u:u,v:v,d:Math.round((a+(t?Date.now()-t:0))/1000),s:s,x:x,t:g,k:k}))}function F(){if(t){a+=Date.now()-t;t=0}B()}document.addEventListener('visibilitychange',function(){document.visibilityState=='hidden'?F():t=Date.now()});addEventListener('pagehide',function(){if(t)F()})}catch(e){}})();</script>
+<noscript><img src="https://lettre.ngrok.dev/famulus-counter/api/hit.gif?u=/olsztyn/&amp;m=" width="1" height="1" alt=""></noscript>
+<!-- famulus:publisher:end -->
+</body>
+</html>
