@@ -1,74 +1,95 @@
-<p><b>The wall.</b> The painted panel on the gallery wall of Olsztyn castle, as one controlled chart in the panel
-frame P: origin the centre of the deep hole, X horizontal along the wall (azimuth 122.4°), Z plumb up, Y into the
-wall, in metres. The colour layer joins the Photoscan orthophotos Wand2Ortho and OrthoView of the photographic
-campaigns of October 2016 and 2017 by Gerd Graßhoff in one adjustment onto the eight control targets 10–17 of
-J. Miałdun's survey (2013); the targets fit to 2–3 mm. One texel is 0.2 mm on the wall.</p>
-<p><b>Light.</b> The relief and the normals come from the photogrammetric mesh of the panel (2017), registered to
-P by five targets (3.9 mm rms); the normals are sampled every 0.8 mm. <i>Relit</i>, <i>Shading</i> and
-<i>Specular</i> light the colour layer with these normals from the direction set on the sphere; <i>Depth</i> shows
-how far the plaster stands in front of (red) or behind (blue) the plane through the targets. The lamp stations of
-13 October 2017 (camera on a tripod, a hand-held lamp, a black sphere in every frame) give the fine relief at 0.1 mm: every lamp
-is placed in space from the fall-off of its light, its glint on the sphere and the relief itself, and the normals follow from all
-photographs of the station (near-lamp photometric stereo). They are drawn inside the dashed outlines and can be lit from any
-direction. <i>Fine relief</i> shows the height against the surroundings, <i>Certainty</i> the standard error of the normals: 2–4° in
-C, BA, D, F and G, 10° in E, which has only four photographs. Stations C, BA and D follow the XII line, E the I line, F and G the
-region of the deep hole, the "C" and the II line.</p>
-<p><b>Plaster fields and measured lines (17–18 December 2026).</b> The lines of the instrument are measured
-where they are painted, on the plaster, and nowhere else. The plaster is separated from the brick by its colour and
-by the relief of the mesh (it stands in front of the brick and is smooth); four fields remain, F1–F4 from left to
-right (0.64, 1.14, 0.88 and 2.29 m²; layer <i>Plaster fields</i>). On them a search for ridges of red and of dark
-paint proposes lines, and every proposal is measured: every 2 mm along the line a profile across it, 0.2 mm per
-texel, is fitted by a band with blurred edges, which gives the centre, the width, the blur of the edges and the
-contrast with their standard errors. The catalogue holds 23 painted day lines (red ochre, F1-d1 … F4-d7), the four
-black lines XI, XII, I and II (F2-h1, F3-h1, F4-h1, F4-h2), three traces (straight weak lines whose nature the colour
-does not decide; two lie on the vertical crack at X ≈ 0.26 m) and 56 rejected candidates (cracks, numerals; each
-with the tests it failed). Zoomed in, the dotted lines beside a measured centreline mark its measured width. The
-pointer names the nearest measured line and its properties.</p>
-<p><b>The 2017 points.</b> The 183 points of 2017 (14 day lines h1–h14, 4 hour lines v1–v4) were clicked on a 50 %
-orthophoto and carried into Miałdun's frame by one affine matrix. On the controlled chart they lie beside the paint,
-by up to about 4 cm (in the XI field about 38 mm across the line). One similarity transform (shift −0.4 and +8.1 mm,
-rotation −0.29°, scale 0.9918) carries 173 of them onto the measured centrelines with 1.9 mm rms; the transfer of
-2017, not the clicking, put them off. Both positions can be shown, joined by a line. The last two samples of h1 lie
-on h3 and are counted there. Through the re-registered points every 2017 line is assigned to the measured lines it
-runs on (h1 = F1-d4 + F2-d6, …, v1 = XI … v4 = II); the fit reads these joined lines. New points can still be
-measured by hand.</p>
-<p><b>The model.</b> A mirror at M throws the image of the Sun onto the wall; the ray meets the plane of the targets
-or, if chosen, the measured relief. Every point of the wall maps back to the declination δ and hour angle H of the
-light that reaches it, so a day line is a curve of constant δ and an hour line a curve of constant hour. Four ways
-of counting the hours can be compared: equal hours from the meridian, unequal (temporal) hours, and equal hours
-from sunrise or from sunset; all agree at the equinox, where hour line k lies at H = 15°·k + ΔH. The day lines carry
-either the longitudes of the 2017 analysis or λ = λ0 + i·step, the step in degrees or in days. The fit minimises the
-distances of the measured points to their model lines on the wall (Cauchy-weighted least squares) and reports the
-estimates with their standard errors and correlations. The readout gives the date in the Julian calendar of the
-year set in the model.</p>
-<p><b>What the measured lines show (18 December 2026).</b> One horizontal mirror carries all 23 painted day
-lines to 3.4 mm rms when every line keeps a declination of its own (preset “fit A”); the pieces of one
-2017 line, fitted separately in different fields, receive the same declination within 0.1–0.2°, (0.1° is 10–15 mm on the wall), so the 2017 joins across the fields are the nearest
-lines. The declinations run from −11.5° to +3.4° in irregular steps of 1.0–1.5° (about 3
-days each). With the 2017 longitudes the day lines fit to 21–26 mm, with equal steps to 12 mm. The black lines: XI is misaligned
-(as argued in 2017); XII, I and II group well and fit as equal-hour lines of one horizontal mirror to 2.1 mm, but
-that mirror is not fixed by them, and it is not the mirror of the day lines: a joint fit of the day lines with XII,
-I and II costs the day lines up to 32 mm. The day lines themselves are straight, not the conics a mirror throws:
-over the joined spans a fitting mirror bends them by 4–16 mm, the paint by −3 to +7 mm, mostly the other way
-(<code>results/line_construction.json</code>). The tables are in
-<code>results/geometry.json</code> and <code>results/fit_summary_detected.md</code>; the earlier fits to the 2017
-points as transferred (<code>results/fit_summary.md</code>) rest on misplaced points.</p>
-<p><b>Sources.</b> J. Miałdun, Numeryczny model tablicy Mikołaja Kopernika na olsztyńskim zamku, in: E. Jelińska
-(ed.), <i>Tablica astronomiczna Mikołaja Kopernika na zamku w Olsztynie</i>, Olsztyn 2013 (targets, Tab. 1;
-straight day lines, Tab. 2). Graßhoff and Fischer, Copernicus's Heliograph at Olsztyn, arXiv:1712.01875 (2017); Annalen der Physik 530,
-no. 11 (2018) (the mirror interpretation and the 2017 measurements). T. Przypkowski, <i>Dokumentacja naukowa zegara słonecznego wykreślonego przez
-Mikołaja Kopernika w Olsztynie</i>, typescript, Pracownie Konserwacji Zabytków, Warsaw, November 1955; Wojewódzki Urząd Ochrony Zabytków, Olsztyn, Archiwum 59
-(the photographs of 1955; the tie-beam of 1911, p. 5). Pracownie Konserwacji Zabytków (M. Orthwein), <i>Dokumentacja konserwatorska: Refleksyjny zegar
-słoneczny</i>, undated, Archiwum 60 (the repaint and its removal, pp. 3 and 10; the years 1956–57: Jelińska 2013, p. 17).</p>
-<p><b>The two campaigns (22 December 2026).</b> The page opens with one mirror and two series of days: A (h1–h4, h9–h11; days 0, 3, 6, 9, 24, 27, 30) and B
-(h5–h8, h12–h14; days 0, 3, 6, 9, 22, 25, 28). The two series stand half a day apart. They miss the lines by 5.4 mm; one series of whole days
-misses them by 9.5 mm, a free day for every line by 4.2 mm. The fit uses the lines as measured in the original photographs; the red lines drawn on this chart lie up to 10 mm
-from them, most on the left.</p>
-<p><b>The meridian (22 December 2026).</b> The white line is the place of the mirror's image at local noon. It is a plumb line at
-X = M<sub>x</sub> − 0.634 · |M<sub>y</sub>|. The red lines alone set it: sixty starting places of the mirror all lead to the same best place, X = −0.77 m. Leaving out one
-line at a time gives a standard error of 0.13 m; the lines allow −1.3 to −0.3 m (95 %). No opening in the wall enters the calculation. The large black opening at
-X = −1.26 m is the socket of the tie-beam of 1911; on the photographs of 1955 the beam stands in it.</p>
-<p><b>The lines of 1955 (22 December 2026).</b> In 1955 a later repaint covered the older lines; the conservators removed it in 1956–57. It ran in short straight pieces and strayed
-from today's strokes by up to 1 to 3 cm, mostly on new plaster between the old fields. Read on the old plaster only, it gives the same two campaigns (5.4 mm, against 5.1 mm for
-today's strokes at the same places; noon line X = −0.90 ± 0.15 m). Over its whole length it fits worse (7.8 mm). It shows how the lines were repaired and adds no observation of the Sun
-(<code>results/lines1955.json</code>).</p>
+<h2>The wall</h2>
+<p>Fourteen red lines are painted on a wall in the gallery of Olsztyn castle. In October 2016 Gerd Graßhoff photographed the wall. 253 of the photographs were joined by
+calculation, so that every camera has its place before the wall, and set on the six survey points of J. Miałdun (2013) that were still there. They meet these points to within
+6 mm. The same calculation gives the surface of the wall. It is no plane: under the lines it bulges by up to 31 mm.</p>
+<p>The picture in <i>The reconstruction</i> is made from these photographs, one pixel to a millimetre.</p>
+
+<h2>The lines</h2>
+<p>The middle of the red paint was measured in the photographs, to better than a millimetre. A line is about a centimetre wide (10.6 mm on average). Losses of the plaster break
+the fourteen lines into 26 pieces.</p>
+<p>One piece is left out, the highest red line in the third field of plaster from the left. It has been taken for a part of h8. But it runs 1.6° steeper than the path of
+the light through the rest of h8 and lies 2 to 4 cm above it.</p>
+
+<h2>The calculation</h2>
+<p>A level mirror sends the sunlight up as steeply as it came down. So the light can be followed back, from a point of a line to the mirror and from there to the Sun. This gives the
+height of the Sun in its yearly course and the hour of the day. The path of the light on one day follows from the course of the Sun, which changes a little from hour to hour, from
+the bending of the light in the air and from the surface of the wall.</p>
+<p>The image of the Sun is a disc 7 to 11 cm across. The page draws its centre. The number in the bar under the wall is the distance between the centre of the image and the middle of the
+paint, measured across the line: the root mean square along a line, then over the fourteen lines, each counted once.</p>
+
+<h2>The reconstruction</h2>
+<p>The mirror lies 2.69 m to the right of the deep hole, 5.46 m from the wall and 3.78 m lower than the hole. Campaign A gave the lines h1 to h4 and h9 to h11, on the days 0, 3, 6, 9, 24, 27, 30.
+Campaign B gave h5 to h8 and h12 to h14, on the days 0, 3, 6, 9, 22, 25, 28. The noons of campaign B fall half a day beside those of campaign A. Within one season that is impossible.
+Campaign B belongs to another season or year.</p>
+<p>The light then misses the paint by 5.4 mm, half the width of a stroke. If every line may have a day of its own, whole or not, the best mirror still leaves 4.1 mm. The scale under the
+wall begins there.</p>
+<p>Could chance do the same? 1,000 panels were computed whose lines fall on random hours of the day. Sorted into two campaigns like the lines of the wall, none of them comes as close to whole
+days. If every panel may take the sorting that suits it best, 47 do.</p>
+
+<h2>The other explanations</h2>
+<p>Every other explanation was given two chances. In the first, one thing changes and all else stays. In the second, everything else takes the values that suit the change best: the
+mirror, the first day of each campaign and, for the days from line to line and for the noons, the two pauses as well. The numbers are the distances between light and paint in mm.</p>
+<table>
+<tr><th>What changes</th><th>all else stays</th><th>the rest adapts</th></tr>
+<tr><td><b>Nothing: the reconstruction</b></td><td><b>5.4</b></td><td><b>5.4</b></td></tr>
+<tr><td>The mirror 20 cm higher</td><td>188</td><td>11.7</td></tr>
+<tr><td>The mirror half a metre nearer to the wall</td><td>270</td><td>10.0</td></tr>
+<tr><td>The mirror half a metre to the left</td><td>161</td><td>9.0</td></tr>
+<tr><td>A line every second day</td><td>181</td><td>11.5</td></tr>
+<tr><td>A line every fourth day</td><td>180</td><td>11.0</td></tr>
+<tr><td>Pauses of 16 and 14 days, the nearest other pair</td><td>39</td><td>9.1</td></tr>
+<tr><td>Both campaigns on the same noons</td><td>22</td><td>9.5</td></tr>
+<tr><td>One campaign on whole days, steps of 3 and 4 days</td><td></td><td>9.5</td></tr>
+<tr><td>One campaign, a line every third day, no pause</td><td></td><td>10.9</td></tr>
+<tr><td>The mirror opposite the deep hole, 4 m from the wall; every line on the day that suits it best (after J. P. Szubiakowski 2013)</td><td></td><td>14.3</td></tr>
+<tr><td>The numerals as degrees: a line every 5° of the Sun’s longitude, h9 at the equinox (after J. P. Szubiakowski 2013)</td><td></td><td>24</td></tr>
+<tr><td>The longitudes of G. Graßhoff and G. Fischer, 2017</td><td></td><td>25</td></tr>
+</table>
+<p>For the plan in step 2 the mirror was set at 3,621 places, 10 cm apart. From 26 of them the light stays within a stroke of the paint if height and days adapt.</p>
+
+<h2>What stays open</h2>
+<p><b>The place of the mirror.</b> It lies 2.1 m beyond the window side of today’s gallery and 0.5 m below its floor. The gallery has been rebuilt; how high its floor lay in the
+sixteenth century is not known (Jelińska 2013, p. 115). Whether the light could pass there then is an open question.</p>
+<p><b>The numerals.</b> Red numerals stand beside some lines. Read as degrees of the Sun’s longitude, they ask for a mirror on the parapet of the gallery. From there the light misses the lines
+by 24 mm. No level mirror explains the lines, the numerals and today’s building together.</p>
+<p><b>The years.</b> The lines do not tell which campaign came first, nor in which season and year each of them was made.</p>
+
+<h2>The noon line</h2>
+<p>The dashed white line is the place of the Sun’s image at noon. The red lines alone set it, 0.77 m to the left of the deep hole, with a standard error of 0.13 m. No opening in the
+wall enters the calculation. The large black opening beside it, 1.26 m to the left of the deep hole, is the socket of a tie-beam of 1911. Photographs of 1955 show the beam in it.</p>
+
+<h2>The lines in 1955</h2>
+<p>In 1955 a later repaint covered the older lines. It was removed in 1956–57. On the photographs of 1955 it runs in short straight pieces. In places it lies one to
+three centimetres beside today’s strokes, mostly on new plaster between the old fields. Where it lies on old plaster it gives the same two campaigns (5.4 mm, against 5.1 mm for today’s strokes at the same places). It
+shows how the lines were repaired and adds no observation of the Sun.</p>
+
+<h2>The wall under the light</h2>
+<p>This picture has five pixels to a millimetre and joins photographs of 2016 and 2017. It serves for looking, not for measuring: in its left half it is off by 6 mm in the median and 14 mm at most. The light falls
+on a surface modelled from the photographs.</p>
+<p>Six places are sharper still, with ten pixels to a millimetre. On 13 October 2017 the camera stood on a tripod before each of them while a lamp was held by hand to one side after the other. The slope of
+the surface follows from the light and shadow of all photographs of a place together.</p>
+<table>
+<tr><th>Place</th><th>photographs</th><th>slopes known to</th><th>fits the picture around it to</th></tr>
+<tr><td>A black line across two red ones</td><td>15</td><td>2.3°</td><td>0.5 mm</td></tr>
+<tr><td>Brick, the edge of the plaster, the black line</td><td>11</td><td>2.2°</td><td>0.6 mm</td></tr>
+<tr><td>The foot of the black line, cracked plaster</td><td>18</td><td>2.1°</td><td>0.8 mm</td></tr>
+<tr><td>The letter T and a second black line</td><td>4</td><td>9.5°</td><td>0.8 mm</td></tr>
+<tr><td>Four red lines side by side</td><td>10</td><td>3.4°</td><td>0.7 mm</td></tr>
+<tr><td>The numeral 10, the letter C, the deep hole</td><td>11</td><td>4.5°</td><td>0.4 mm</td></tr>
+</table>
+<p>The third column is the standard error at the middle of all pixels, the fourth holds for 95 of 100 checked spots. The place with four photographs is a picture to look at, not a measurement.</p>
+
+<h2>Files</h2>
+<p>All numbers behind the reconstruction and its alternatives: <a href="data/story.json" download>story.json</a>.</p>
+
+<h2>Sources</h2>
+<p>E. Jelińska (ed.), <i>Tablica astronomiczna Mikołaja Kopernika na zamku w Olsztynie</i>, Olsztyn 2013. In it: J. Miałdun, Numeryczny model tablicy Mikołaja Kopernika na olsztyńskim zamku
+(the survey points, Tab. 1); J. P. Szubiakowski, Astronomiczny aspekt badań słonecznej tablicy obserwacyjnej na olsztyńskim zamku, pp. 61–89 (the mirror pp. 71–72, the numerals p. 75).</p>
+<p>J. P. Szubiakowski and J. Włodarczyk, The Solar Dial in the Olsztyn Castle: Its Construction and Relation to Copernicus, <i>Journal for the History of Astronomy</i> 49 (2018) 158–195,
+<a href="https://doi.org/10.1177/0021828618776057">doi:10.1177/0021828618776057</a>.</p>
+<p>G. Graßhoff and G. Fischer, Copernicus’s Heliograph at Olsztyn: The 500th Anniversary of a Scientific Milestone, <a href="https://arxiv.org/abs/1712.01875">arXiv:1712.01875</a> (2017); <i>Annalen der Physik</i> 530,
+no. 11 (2018), <a href="https://doi.org/10.1002/andp.201800196">doi:10.1002/andp.201800196</a>.</p>
+<p>T. Przypkowski, <i>Dokumentacja naukowa zegara słonecznego wykreślonego przez Mikołaja Kopernika w Olsztynie</i>, typescript, Pracownie Konserwacji Zabytków, Warsaw, November 1955;
+Wojewódzki Urząd Ochrony Zabytków, Olsztyn, Archiwum 59 (the photographs of 1955; the tie-beam of 1911, p. 5).</p>
+<p>Pracownie Konserwacji Zabytków (M. Orthwein), <i>Dokumentacja konserwatorska: Refleksyjny zegar słoneczny</i>, undated, Archiwum 60 (the repaint and its removal, pp. 3 and 10; the years
+1956–57: Jelińska 2013, p. 17).</p>

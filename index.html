@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Olsztyn heliograph · the wall and its geometry</title>
-<meta name="description" content="The painted panel of Olsztyn castle, 0.1 to 0.2 mm per pixel: relight the wall from any direction, see its fine relief, move the mirror and its meridian. Gerd Graßhoff.">
-<link rel="stylesheet" href="css/tool.css">
+<title>Olsztyn heliograph · one mirror, fourteen days</title>
+<meta name="description" content="Fourteen red lines on a wall of Olsztyn castle, explained by one level mirror and fourteen days. Move the mirror, change the days, and see how far the light leaves the paint. Gerd Graßhoff.">
+<link rel="stylesheet" href="css/page.css">
 <link rel="canonical" href="https://famulus.lettre.ai/olsztyn/">
 <!-- famulus:publisher:start -->
 <meta name="referrer" content="no-referrer-when-downgrade">
@@ -14,30 +14,31 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://famulus.lettre.ai/olsztyn/", "publisher": {"@type": "Organization", "name": "OpenScienceTechnology GmbH", "address": {"@type": "PostalAddress", "streetAddress": "Im Wiesengrund 15A", "addressLocality": "47198 Duisburg", "addressCountry": "Deutschland"}}}</script>
 <!-- famulus:publisher:end -->
 </head>
-<body>
+<body class="story">
 <header>
-  <div class="title">Olsztyn heliograph <span>· the wall, its lines and the geometry of the mirror</span></div>
-  <div class="actions">
-    <span class="by">Gerd Graßhoff · <a href="https://famulus.lettre.ai/impressum/">Impressum</a> · <a href="https://famulus.lettre.ai/datenschutz/">Privacy</a></span>
-    <button id="copyLink" class="btn ghost">Link to this view</button>
-  </div>
+  <h1>Olsztyn heliograph</h1>
+  <nav role="tablist" aria-label="Views">
+    <button role="tab" id="tab-story" aria-selected="true">The reconstruction</button>
+    <button role="tab" id="tab-light" aria-selected="false">The wall under the light</button>
+    <button role="tab" id="tab-method" aria-selected="false">Data and method</button>
+  </nav>
+  <div class="by"><button class="btn" id="link">Link to this view</button> <span>Gerd Graßhoff · </span><a href="https://famulus.lettre.ai/impressum/">Impressum</a> · <a href="https://famulus.lettre.ai/datenschutz/">Privacy</a></div>
 </header>
 <main>
-  <aside id="panel"></aside>
-  <div id="stage">
+  <aside id="panel"><div id="steps"></div><div id="light" hidden></div></aside>
+  <section id="stage" aria-label="The wall">
+    <img id="wall" alt="" srcset="img/wall/wall-3850.webp 3850w, img/wall/wall-7700.webp 7700w" sizes="(max-width: 859px) 100vw, calc(100vw - 372px)" src="img/wall/wall-3850.webp">
     <canvas id="gl"></canvas>
+    <canvas id="strips"></canvas>
     <canvas id="ov"></canvas>
-    <div id="zoomBox">
-      <button id="zoomIn" class="zbtn" title="Zoom in">+</button>
-      <button id="zoomOut" class="zbtn" title="Zoom out">−</button>
-      <button id="zoomAll" class="zbtn wide" title="Show the whole wall">whole wall</button>
-    </div>
-    <div id="readout">Move the pointer over the wall: the readout gives the point in the panel frame and the declination, solar longitude, date and hour of the light that the mirror throws there.</div>
-    <svg id="plan" width="250" height="170" viewBox="0 0 250 170"></svg>
-    <div id="zoomInfo"></div>
-  </div>
+    <div id="caption"></div>
+    <button id="play" class="btn main">Play the days</button>
+    <div id="meter"></div>
+    <div id="zoom"><button title="Zoom in" aria-label="Zoom in">+</button><button title="Zoom out" aria-label="Zoom out">−</button><button>whole wall</button></div>
+  </section>
+  <article id="method" hidden><div></div></article>
 </main>
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/page.js"></script>
 <!-- famulus:publisher:start -->
 <script>(function(){try{var C="https://lettre.ngrok.dev/famulus-counter/api/hit",L=C.replace(/hit$/,'leave'),q=new URLSearchParams(location.search),v=Math.random().toString(36).slice(2,12),u=location.pathname;function S(a,b){navigator.sendBeacon?navigator.sendBeacon(a,b):fetch(a,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}S(C,JSON.stringify({u:u,r:document.referrer,m:"",v:v,c:q.get('c')||q.get('utm_campaign')||''}));var a=0,t=document.visibilityState=='visible'?Date.now():0,s=0,x='',g='',k='';function sc(){var h=document.documentElement;s=Math.max(s,Math.min(100,Math.round((scrollY+innerHeight)/Math.max(h.scrollHeight,1)*100)))}addEventListener('scroll',sc,{passive:true});addEventListener('load',sc);sc();document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href]');if(l&&/^https?:$/.test(l.protocol)){var i=l.host==location.host;x=i?'in':'out';g=i?l.pathname+l.hash:l.host;k=(l.getAttribute('aria-label')||l.textContent||'').replace(/\s+/g,' ').trim().slice(0,80);B()}},true);function B(){S(L,JSON.stringify({u:u,v:v,d:Math.round((a+(t?Date.now()-t:0))/1000),s:s,x:x,t:g,k:k}))}function F(){if(t){a+=Date.now()-t;t=0}B()}document.addEventListener('visibilitychange',function(){document.visibilityState=='hidden'?F():t=Date.now()});addEventListener('pagehide',function(){if(t)F()})}catch(e){}})();</script>
 <noscript><img src="https://lettre.ngrok.dev/famulus-counter/api/hit.gif?u=/olsztyn/&amp;m=" width="1" height="1" alt=""></noscript>

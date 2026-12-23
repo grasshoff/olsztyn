@@ -80,7 +80,7 @@ void main() {
 // plane of the targets, -40 … +40 mm; B = 0.5 + 0.5·sign·√ of the fine relief (±1 mm).
 const FS_STATION = FS_COMMON + `
 uniform sampler2D uAl; uniform sampler2D uNr; uniform sampler2D uHd; uniform vec4 uTileRect; uniform ivec2 uTileSize;
-uniform vec3 uStGain, uStGainX, uStGainZ; uniform vec2 uStMid;       // the station's colour to that of the chart, a plane in the logarithm
+uniform mat3 uStMap; uniform vec3 uStOf, uStTo, uStX, uStZ; uniform vec2 uStMid;       // the station's colour carried to that of the chart, in logarithms
 uniform float uFineRange;   // mm
 float dec(float v) { float q = v * 2.0 - 1.0; return sign(q) * q * q; }
 vec3 rainbow(float t) {     // certain: pale; uncertain: gold to red
@@ -106,7 +106,7 @@ void main() {
   if (w < 0.5) discard;
   al /= w; nn /= w; er /= w; hd /= w;
   vec3 n = vec3(nn, sqrt(max(1.0 - dot(nn, nn), 0.0025)));
-  vec3 albedo = toSrgb(al * uStGain * exp(uStGainX * (vWorld.x - uStMid.x) + uStGainZ * (vWorld.y - uStMid.y)));
+  vec3 albedo = toSrgb(exp(uStMap * (log(max(al, 1e-4)) - uStOf) + uStTo + uStX * (vWorld.x - uStMid.x) + uStZ * (vWorld.y - uStMid.y)));
   vec3 c;
   if (uMode == 5) c = mix(albedo, diverging(clamp(hd.x / uDepRange, -1.0, 1.0)), 0.78);
   else if (uMode == 6) c = diverging(clamp(hd.y / uFineRange, -1.0, 1.0));
@@ -325,8 +325,7 @@ export class WallViewer {
   }
 
   size() {
-    const r = this.canvas.getBoundingClientRect();
-    return [Math.max(r.width, 1), Math.max(r.height, 1)];
+    return [Math.max(this.canvas.clientWidth, 1), Math.max(this.canvas.clientHeight, 1)];   // the layout size: a perspective transform does not count
   }
   worldToScreen(x, z) {
     const [w, h] = this.size();
@@ -490,8 +489,9 @@ export class WallViewer {
     for (const st of shown) {
       const [fx0, fzt, fx1, fzb] = st.nr.extent();
       if (fx1 < vis[0] || fx0 > vis[2] || fzt < vis[1] || fzb > vis[3]) continue;
-      const g = st.meta.colour_gain;
-      gl.uniform3f(prog.u.uStGain, ...g[0]); gl.uniform3f(prog.u.uStGainX, ...g[1]); gl.uniform3f(prog.u.uStGainZ, ...g[2]);
+      const q = st.meta.colour;                                       // its map is symmetric: rows or columns, the same
+      gl.uniformMatrix3fv(prog.u.uStMap, false, q.map.flat());
+      gl.uniform3f(prog.u.uStOf, ...q.of); gl.uniform3f(prog.u.uStTo, ...q.to); gl.uniform3f(prog.u.uStX, ...q.x); gl.uniform3f(prog.u.uStZ, ...q.z);
       gl.uniform2f(prog.u.uStMid, (fx0 + fx1) / 2, (fzt + fzb) / 2);
       const P = st.nr;
       const L = P.levelFor(mpd);
